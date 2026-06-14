@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הדרכת AI | Sepros 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Space+Mono:wght@400;700&display=swap');
+:root {
+  --blue:#2C479A; --blue-dark:#1e3070; --blue-bg:rgba(44,71,154,0.07);
+  --blue-border:rgba(44,71,154,0.22); --bg:#f4f6fb; --surface:#ffffff;
+  --surface2:#edf0f8; --border:#dce2f0; --text:#0f1a3a; --dim:#6b7a9e;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',sans-serif;line-height:1.7;overflow-x:hidden;}
+
+.header{background:var(--blue);color:white;position:relative;overflow:hidden;}
+.hpat{position:absolute;inset:0;opacity:0.05;background-image:repeating-linear-gradient(-45deg,white 0,white 1px,transparent 1px,transparent 18px);}
+.hinner{max-width:1100px;margin:0 auto;padding:2.2rem 2rem 1.8rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;position:relative;flex-wrap:wrap;}
+.logo-wrap{display:flex;align-items:center;gap:0.9rem;}
+.logo-box{width:48px;height:48px;background:white;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-weight:700;font-size:1rem;color:var(--blue);flex-shrink:0;}
+.logo-name{font-size:1.35rem;font-weight:900;letter-spacing:0.14em;color:white;line-height:1;}
+.logo-sub{font-size:0.68rem;color:rgba(255,255,255,0.6);letter-spacing:0.07em;margin-top:0.2rem;}
+.htitle h1{font-size:1.5rem;font-weight:700;color:white;line-height:1.25;}
+.htitle p{font-size:0.78rem;color:rgba(255,255,255,0.6);margin-top:0.25rem;font-family:'Space Mono',monospace;}
+.hbar{background:var(--blue-dark);padding:0.6rem 2rem;}
+.hbar-inner{max-width:1100px;margin:0 auto;display:flex;gap:0.8rem;align-items:center;flex-wrap:wrap;}
+.ptag{padding:0.22rem 0.85rem;border-radius:100px;font-size:0.72rem;font-weight:700;background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);border:1px solid rgba(255,255,255,0.15);}
+
+.nav{position:sticky;top:0;z-index:100;background:white;border-bottom:3px solid var(--blue);box-shadow:0 2px 10px rgba(44,71,154,0.07);}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 1rem;}
+.nav-inner::-webkit-scrollbar{display:none;}
+.nav-btn{padding:0.85rem 1rem;background:none;border:none;color:var(--dim);font-family:'Heebo',sans-serif;font-size:0.87rem;font-weight:500;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-3px;transition:all 0.2s;}
+.nav-btn:hover,.nav-btn.active{color:var(--blue);border-bottom-color:var(--blue);}
+
+.main{max-width:1100px;margin:0 auto;padding:3rem 2rem;}
+.section{margin-bottom:4.5rem;scroll-margin-top:65px;}
+.sec-hdr{display:flex;align-items:center;gap:0.9rem;margin-bottom:1.8rem;padding-bottom:0.9rem;border-bottom:2px solid var(--border);}
+.sec-num{background:var(--blue);color:white;font-family:'Space Mono',monospace;font-size:0.7rem;font-weight:700;padding:0.28rem 0.55rem;border-radius:5px;}
+.sec-title{font-size:1.55rem;font-weight:800;color:var(--blue);}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.1rem;}
+.card{background:white;border:1px solid var(--border);border-top:3px solid var(--blue);border-radius:13px;padding:1.5rem;transition:box-shadow 0.2s;}
+.card:hover{box-shadow:0 4px 18px rgba(44,71,154,0.1);}
+.card-icon{font-size:1.7rem;margin-bottom:0.7rem;}
+.card h3{font-size:0.97rem;font-weight:700;margin-bottom:0.45rem;}
+.card p{font-size:0.86rem;color:var(--dim);line-height:1.6;}
+
+.modules{display:flex;flex-direction:column;gap:0.9rem;}
+.module{background:white;border:1px solid var(--border);border-radius:13px;overflow:hidden;transition:box-shadow 0.2s;}
+.module:hover{box-shadow:0 3px 14px rgba(44,71,154,0.08);}
+.mod-hdr{display:flex;align-items:center;gap:1.1rem;padding:1.2rem 1.5rem;cursor:pointer;user-select:none;}
+.mod-num{background:var(--blue);color:white;font-family:'Space Mono',monospace;font-size:0.78rem;font-weight:700;width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.mod-meta{flex:1;}
+.mod-meta h3{font-size:0.95rem;font-weight:700;}
+.mod-meta span{font-size:0.76rem;color:var(--dim);}
+.mod-time{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--blue);background:var(--blue-bg);padding:0.28rem 0.65rem;border-radius:5px;border:1px solid var(--blue-border);white-space:nowrap;}
+.mod-arrow{color:var(--dim);font-size:0.85rem;transition:transform 0.2s;flex-shrink:0;}
+.module.open .mod-arrow{transform:rotate(180deg);}
+.mod-body{display:none;padding:1.1rem 1.5rem 1.3rem;border-top:1px solid var(--border);}
+.module.open .mod-body{display:block;}
+.mod-body ul{list-style:none;display:flex;flex-direction:column;gap:0.55rem;}
+.mod-body li{display:flex;gap:0.65rem;align-items:flex-start;font-size:0.88rem;color:var(--dim);}
+.mod-body li::before{content:'→';color:var(--blue);flex-shrink:0;}
+.mod-body li strong{color:var(--text);}
+
+.ptabs{display:flex;gap:0.45rem;margin-bottom:1.1rem;flex-wrap:wrap;}
+.ptab{padding:0.42rem 1rem;border-radius:7px;font-size:0.8rem;font-weight:700;cursor:pointer;border:2px solid var(--border);background:white;color:var(--dim);transition:all 0.18s;font-family:'Heebo',sans-serif;}
+.ptab.active{background:var(--blue);border-color:var(--blue);color:white;}
+.ppanel{display:none;flex-direction:column;gap:1.1rem;}
+.ppanel.active{display:flex;}
+.pblock{background:white;border:1px solid var(--border);border-radius:13px;overflow:hidden;}
+.plabel{padding:0.6rem 1.3rem;background:var(--surface2);font-size:0.76rem;color:var(--dim);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-weight:600;}
+.pplatform{font-size:0.68rem;padding:0.18rem 0.55rem;border-radius:4px;font-weight:700;background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border);}
+.ptext{padding:1.2rem 1.3rem;font-size:0.88rem;line-height:1.85;color:var(--text);white-space:pre-wrap;direction:rtl;text-align:right;}
+.ptext .v{background:var(--blue-bg);color:var(--blue);padding:0 0.28rem;border-radius:3px;font-family:'Space Mono',monospace;font-size:0.8em;border:1px solid var(--blue-border);}
+.copy-btn{margin:0 1.3rem 0.9rem;padding:0.38rem 0.9rem;background:none;border:1px solid var(--blue-border);border-radius:5px;color:var(--blue);font-size:0.76rem;font-family:'Heebo',sans-serif;cursor:pointer;transition:all 0.15s;}
+.copy-btn:hover{background:var(--blue);color:white;}
+
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0.9rem;}
+.rule{background:white;border:1px solid var(--border);border-right:4px solid var(--blue);border-radius:11px;padding:1.2rem;display:flex;gap:0.9rem;}
+.rnum{font-family:'Space Mono',monospace;font-size:1.3rem;font-weight:700;color:var(--blue);opacity:0.22;line-height:1;flex-shrink:0;}
+.rule h4{font-size:0.9rem;font-weight:700;margin-bottom:0.28rem;}
+.rule p{font-size:0.82rem;color:var(--dim);line-height:1.55;}
+
+.alert{border-radius:9px;padding:0.95rem 1.2rem;display:flex;gap:0.8rem;align-items:flex-start;margin:1.1rem 0;font-size:0.87rem;line-height:1.6;}
+.alert.warn{background:#fff8f0;border:1px solid #f4c07a;color:#7a4f00;}
+.alert.info{background:var(--blue-bg);border:1px solid var(--blue-border);color:var(--blue-dark);}
+.alert.ok{background:#f0faf5;border:1px solid #7ecfaa;color:#1a6645;}
+.ai{font-size:1rem;flex-shrink:0;margin-top:0.1rem;}
+
+.checklist{display:flex;flex-direction:column;gap:0.55rem;}
+.ci{display:flex;align-items:flex-start;gap:0.75rem;padding:0.8rem 1rem;background:white;border:1px solid var(--border);border-radius:9px;font-size:0.88rem;cursor:pointer;transition:border-color 0.15s;}
+.ci:hover{border-color:var(--blue);}
+.ci input[type=checkbox]{width:16px;height:16px;accent-color:var(--blue);flex-shrink:0;margin-top:3px;}
+.ci.done{opacity:0.42;}
+.ci.done span{text-decoration:line-through;}
+
+footer{background:var(--blue);color:rgba(255,255,255,0.7);text-align:center;padding:1.8rem 2rem;font-size:0.8rem;margin-top:1rem;}
+footer strong{color:white;}
+.fade-in{opacity:0;transform:translateY(14px);transition:opacity 0.4s ease,transform 0.4s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+@media(max-width:600px){.cards,.rules{grid-template-columns:1fr;}.hinner{flex-direction:column;align-items:flex-start;}.htitle h1{font-size:1.2rem;}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="hpat"></div>
+  <div class="hinner">
+    <div class="logo-wrap">
+      <div class="logo-box">SP</div>
+      <div><div class="logo-name">SEPROS</div><div class="logo-sub">DIGITAL AGENCY</div></div>
+    </div>
+    <div class="htitle">
+      <h1>הדרכת AI לניהול קמפיינים ממומנים</h1>
+      <p>תוכנית הדרכה פנימית · 2026</p>
+    </div>
+  </div>
+  <div class="hbar">
+    <div class="hbar-inner">
+      <span style="font-size:0.7rem;color:rgba(255,255,255,0.45);font-family:'Space Mono',monospace;">פלטפורמות:</span>
+      <span class="ptag">Google Ads</span><span class="ptag">Meta</span><span class="ptag">TikTok</span><span class="ptag">LinkedIn</span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="navTo(this,'why')">למה AI</button>
+    <button class="nav-btn" onclick="navTo(this,'agenda')">מפגשים</button>
+    <button class="nav-btn" onclick="navTo(this,'prompts')">פרומפטים</button>
+    <button class="nav-btn" onclick="navTo(this,'rules')">כללי עבודה</button>
+    <button class="nav-btn" onclick="navTo(this,'checklist')">צ׳קליסט</button>
+  </div>
+</nav>
+
+<div class="main">
+
+  <!-- WHY -->
+  <section class="section fade-in" id="why">
+    <div class="sec-hdr"><span class="sec-num">01</span><h2 class="sec-title">למה AI — ומה הוא ממש לא</h2></div>
+    <div class="alert warn"><span class="ai">⚠️</span><div><strong>הבהרה ראשונה:</strong> AI לא מחליף אתכם. הוא מחליף את העבודה השגרתית שאתם שונאים. מי שיוחלף הוא מנהל קמפיינים שלא משתמש ב-AI — על ידי מנהל קמפיינים שכן.</div></div>
+    <div class="cards" style="margin-top:1.3rem;">
+      <div class="card"><div class="card-icon">✍️</div><h3>קופי ומודעות</h3><p>AI כותב 10 גרסאות לכל מודעה תוך 30 שניות. אתם בוחרים, מתאימים, מוסיפים את הטון של הלקוח.</p></div>
+      <div class="card"><div class="card-icon">🧠</div><h3>הבנת לקוח חדש מהר</h3><p>במקום שעה של קריאה ומחקר — 5 דקות עם AI שמסכם תחום, מזהה קהל ומציע כיוונים.</p></div>
+      <div class="card"><div class="card-icon">📊</div><h3>ניתוח ודיווח</h3><p>הדביקו נתונים, בקשו ניתוח. AI מזהה מגמות, מסביר ירידות, מנסח דוח ללקוח בטון שלכם.</p></div>
+      <div class="card"><div class="card-icon">🔍</div><h3>מחקר מילות מפתח</h3><p>לבקש קלסטרים, כוונת חיפוש, מילות שלילה, חלוקה לקמפיינים. AI חושב ארכיטקטורה.</p></div>
+      <div class="card"><div class="card-icon">💬</div><h3>תקשורת עם לקוחות</h3><p>מייל קשה? הסבר על ירידה בביצועים? AI מנסח, אתם מתאימים. חוסך 30-40 דקות ביום.</p></div>
+      <div class="card"><div class="card-icon">🛡️</div><h3>טיפול בהתנגדויות</h3><p>AI חושב כמו לקוח סקפטי — מזהה למה לא ישאירו פרטים, ומציע מסר שמנטרל כל התנגדות מראש.</p></div>
+    </div>
+    <div class="alert info" style="margin-top:1.3rem;"><span class="ai">💡</span><div><strong>הכלים שנעבוד איתם:</strong> Claude לעבודה מעמיקה על לקוחות — מעלים חומרים, עובדים, נשארים באותה שיחה. Gemini או ChatGPT לשאלות מהירות וכלליות. שני כלים — כל אחד למה שהוא טוב בו.</div></div>
+  </section>
+
+  <!-- AGENDA -->
+  <section class="section fade-in" id="agenda">
+    <div class="sec-hdr"><span class="sec-num">02</span><h2 class="sec-title">תוכנית מפגשים</h2></div>
+    <div class="alert info"><span class="ai">📌</span><div>ההדרכה בנויה כוורקשופ מעשי — עובדים על לקוח אמיתי שלנו, לא על דוגמאות מדומות. <strong>לא תיאוריה, רק עבודה.</strong></div></div>
+
+    <div style="background:white;border:1px solid var(--border);border-right:4px solid var(--blue);border-radius:13px;padding:1.4rem 1.6rem;margin-bottom:1.3rem;">
+      <div style="font-size:0.95rem;font-weight:800;color:var(--blue);margin-bottom:0.7rem;">💡 עיקרון בסיס — "אותה שיחה"</div>
+      <p style="font-size:0.88rem;color:var(--dim);line-height:1.7;margin-bottom:0.8rem;">ה-AI לא זוכר כלום בין שיחות שונות — אבל <strong style="color:var(--text);">בתוך אותה שיחה הוא זוכר הכל</strong>. זה הכלל הכי חשוב בעבודה היומיומית.</p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <div style="background:var(--blue-bg);border:1px solid var(--blue-border);border-radius:8px;padding:0.8rem 1rem;flex:1;min-width:200px;">
+          <div style="font-size:0.78rem;font-weight:700;color:var(--blue);margin-bottom:0.4rem;">✅ ככה עובדים נכון</div>
+          <div style="font-size:0.82rem;color:var(--text);">פותחים שיחה חדשה ללקוח → מדביקים בריף + מודעות מנצחות + חומרים → שואלים כל מה שצריך → נשארים באותה שיחה</div>
+        </div>
+        <div style="background:#fff8f0;border:1px solid #f4c07a;border-radius:8px;padding:0.8rem 1rem;flex:1;min-width:200px;">
+          <div style="font-size:0.78rem;font-weight:700;color:#b07000;margin-bottom:0.4rem;">❌ טעות נפוצה</div>
+          <div style="font-size:0.82rem;color:var(--text);">פותחים שיחה חדשה בכל פעם — ה-AI לא מכיר את הלקוח ומחזיר תשובות גנריות</div>
+        </div>
+      </div>
+    </div>
+    <div class="modules" style="margin-top:1.3rem;">
+
+      <div class="module open" onclick="toggleMod(this)">
+        <div class="mod-hdr">
+          <div class="mod-num">01</div>
+          <div class="mod-meta"><h3>מפגש א׳ — בסיס: איך AI עובד ואיך עובדים איתו נכון</h3><span>תשתית מחשבתית + תרגול ראשון על לקוח אמיתי</span></div>
+          <div class="mod-time">90 דק׳</div>
+          <div class="mod-arrow">▼</div>
+        </div>
+        <div class="mod-body">
+          <ul>
+            <li><strong>פתיחה (10 דק׳):</strong> מה AI יודע ולא יודע. שאלה לקבוצה: מה לדעתכם AI יכול לעשות? מה הוא לא יכול?</li>
+            <li><strong>הדגמה חיה — הרגע שנשאר (15 דק׳):</strong> פרומפט גרוע → תוצאה גרועה. אותה בקשה עם קונטקסט → תוצאה שונה לגמרי. רואים את ההבדל בזמן אמת.</li>
+            <li><strong>עיקרון הקשר — אותה שיחה (20 דק׳):</strong> ככל שתתנו יותר רקע כך התשובה טובה יותר. הכלל הפשוט: עובדים על לקוח — פותחים שיחה חדשה, מדביקים את הבריף, מעלים חומרים, ונשארים באותה שיחה. ה-AI זוכר הכל לאורכה.</li>
+            <li><strong>שיטת מודעות Reference (15 דק׳):</strong> מעלים 3-5 מודעות שהביאו עלות-לליד נמוכה ואומרים: "למד את המבנה, הטון והאורך שלהן." השוואה חיה מול בקשה גנרית.</li>
+            <li><strong>3 סוגי בקשות (10 דק׳):</strong> מידע, יצירה, ניתוח — מתי כל אחד ואיך מנסחים נכון.</li>
+            <li><strong>תרגיל (15 דק׳):</strong> כל אחד בוחר לקוח, כותב פרומפט בסיסי, משפר אותו פעמיים, משתף בקבוצה.</li>
+            <li><strong>משימה לבית (5 דק׳):</strong> לפתוח שיחה ייעודית ללקוח אחד, להדביק את הבריף ו-3 מודעות מנצחות, ולהביא לפגישה הבאה דוגמה שניסו.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="module" onclick="toggleMod(this)">
+        <div class="mod-hdr">
+          <div class="mod-num">02</div>
+          <div class="mod-meta"><h3>מפגש ב׳ — עבודה יומיומית: פלטפורמות, קופי וניתוח</h3><span>יישום מלא + תרגיל מסכם עם לקוח אמיתי</span></div>
+          <div class="mod-time">120 דק׳</div>
+          <div class="mod-arrow">▼</div>
+        </div>
+        <div class="mod-body">
+          <ul>
+            <li><strong>סקירת שיחות הלקוח (15 דק׳):</strong> כל אחד מציג את השיחה שפתח ללקוח. מה הכניס, מה חסר, שאלות פתוחות.</li>
+            <li><strong>Google Ads — RSA (20 דק׳):</strong> שימוש בפרומפט המוכן עם מודעות Reference. תרגול בזוגות על לקוח אמיתי.</li>
+            <li><strong>Meta — 3 גישות + וריאציות (20 דק׳):</strong> Pain point, benefit, hook. ייצור 5 וריאציות לכותרת מוצלחת אחת: שאלה, מספר, אמוציונלי, urgency, קצר.</li>
+            <li><strong>שיפור מודעה קיימת (15 דק׳):</strong> כל אחד מעלה מודעה שכתב בעצמו ושואל: "איפה יש מילים מיותרות? איך לחזק את ה-CTA?" — רואים שיפור בזמן אמת.</li>
+            <li><strong>טיפול בהתנגדויות (15 דק׳):</strong> "חשוב כמו לקוח סקפטי — מה 3 הסיבות שלא ישאיר פרטים? תן פתרון שיווקי לכל אחת." תרגול על לקוח אמיתי.</li>
+            <li><strong>ניתוח ביצועים ודוחות (15 דק׳):</strong> מדביקים נתוני קמפיין אמיתיים, מקבלים תובנות, מנסחים פסקת סיכום ללקוח.</li>
+            <li><strong>תרגיל מסכם (15 דק׳):</strong> לקחת לקוח, לקרוא בריף, לייצר חבילת מודעות מלאה בפחות מ-20 דקות. זמן אמיתי.</li>
+            <li><strong>סגירה (5 דק׳):</strong> כל אחד מתחייב לנסות כלי אחד השבוע ולהביא דוגמה לשגרה השבועית.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+    <div class="alert ok" style="margin-top:1.3rem;"><span class="ai">🔄</span><div><strong>שגרה שבועית אחרי ההדרכה:</strong> 15 דקות בתחילת שבוע — כל אחד מביא קייס מהשבוע שעבר. מה עבד, מה לא, מה שיפרנו. ככה בונים ידע קבוצתי לאורך זמן.</div></div>
+  </section>
+
+  <!-- PROMPTS -->
+  <section class="section fade-in" id="prompts">
+    <div class="sec-hdr"><span class="sec-num">03</span><h2 class="sec-title">פרומפטים לעבודה יומיומית</h2></div>
+    <p style="color:var(--dim);margin-bottom:1.1rem;font-size:0.9rem;">העתיקו, התאימו את המשתנים בסימון <code style="background:var(--blue-bg);color:var(--blue);padding:0 4px;border-radius:3px;font-size:0.83em;">[סוגריים]</code>, והשתמשו.</p>
+    <div class="ptabs">
+      <button class="ptab active" onclick="switchTab(this,'p-base')">🔧 בסיס</button>
+      <button class="ptab" onclick="switchTab(this,'p-adv')">⚡ מתקדם</button>
+      <button class="ptab" onclick="switchTab(this,'p-re')">🏗️ נדל"ן</button>
+    </div>
+
+    <div class="ppanel active" id="p-base">
+      <div class="pblock">
+        <div class="plabel"><span>פתיחת לקוח חדש — קונטקסט ראשוני</span><span class="pplatform">כללי</span></div>
+        <div class="ptext">אני מנהל קמפיינים ממומנים עבור לקוח חדש. הנה המידע:
+
+שם העסק: <span class="v">[שם]</span>
+תחום: <span class="v">[תחום]</span>
+שירות / מוצר: <span class="v">[תיאור]</span>
+קהל יעד: <span class="v">[גיל, מיקום, מאפיינים]</span>
+יתרון תחרותי: <span class="v">[מה מייחד אותם]</span>
+מתחרים עיקריים: <span class="v">[שמות]</span>
+
+שמור מידע זה כהקשר לכל תשובה שתיתן לי.</div>
+        <button class="copy-btn" onclick="copyP(this)">העתק פרומפט</button>
+      </div>
+
+      <div class="pblock">
+        <div class="plabel"><span>RSA לגוגל — עם מודעות reference</span><span class="pplatform">Google Ads</span></div>
+        <div class="ptext">כתוב עבורי 15 כותרות ו-4 תיאורים ל-RSA בגוגל.
+
+מטרת הקמפיין: <span class="v">[המרות / ליד / מכירה]</span>
+מילת מפתח ראשית: <span class="v">[מילה]</span>
+
+להלן המודעות שהביאו את העלות-לליד הנמוכה ביותר — למד את המבנה, הטון והאורך שלהן וכתוב בסגנון דומה:
+<span class="v">[הדביקו 3-5 מודעות שאושרו]</span>
+
+הנחיות:
+- כותרות: עד 30 תווים
+- תיאורים: עד 90 תווים
+- לפחות 3 כותרות עם CTA ברור
+- לפחות 2 כותרות עם מספרים או הצעה ספציפית
+- אל תשתמש במילים: <span class="v">[מילים שהלקוח לא אוהב]</span></div>
+        <button class="copy-btn" onclick="copyP(this)">העתק פרומפט</button>
+      </div>
+
+      <div class="pblock">
+        <div class="plabel"><span>3 גישות לטקסט ראשי — Meta</span><span class="pplatform">Meta Ads</span></div>
+        <div class="ptext">כתוב 3 גרסאות של טקסט ראשי לפרסום Meta, כל אחת מגישה שונה:
+
+גרסה 1 — Pain Point: מתחיל מכאב / בעיה של הקהל
+גרסה 2 — Benefit Led: מתחיל מהיתרון / התוצאה
+גרסה 3 — Hook: פותח עם משפט שמושך להמשיך לקרוא
+
+לכל גרסה: טקסט ראשי (3-4 שורות) + כותרת + CTA
+
+מוצר: <span class="v">[פירוט]</span>
+קהל: <span class="v">[פירוט]</span>
+נקודות מכירה מרכזיות: <span class="v">[פירוט]</span></div>
+        <button class="copy-btn" onclick="copyP(this)">העתק פרומפט</button>
+      </div>
+
+      <div class="pblock">
+        <div class="plabel"><span>ניתוח ביצועים — לדוח ללקוח</span><span class="pplatform">אנליזה</span></div>
+        <div class="ptext">נתח את נתוני הקמפיין הבאים וספק תובנות לדוח ללקוח:
+
+<span class="v">[הדביקו נתונים — טבלה, export, או טקסט]</span>
+
+אני צריך:
+1. 3 ממצאים עיקריים — מה עובד ומה לא
+2. הסבר ל"למה" — לא רק "מה"
+3. 2 המלצות לשבוע הבא
+4. פסקת סיכום ללקוח — מקצועי אך ידידותי
+
+כתוב בגוף ראשון כאילו אני כותב ללקוח ישירות.</div>
+        <button class="copy-btn" onclick="copyP(this)">העתק פרומפט</button>
+      </div>
+    </div>
+
+    <div class="ppanel" id="p-adv">
+      <div class="pblock">
+        <div class="plabel"><span>5 וריאציות לכותרת מוצלחת</span><span class="pplatform">כל פלטפורמה</span></div>
+        <div class="ptext">יש לי כותרת שעובדת טוב: "<span class="v">[הכותרת]</span>"
+
+צור 5 וריאציות שלה:
+1. גרסה עם שאלה
+2. גרסה עם מספר ספציפי
+3. גרסה אמוציונלית
+4. גרסה עם urgency / דחיפות
+5. גרסה קצרה וישירה — עד 5 מילים
+
+שמור על אותה כוונה שיווקית בכל הגרסאות.</div>
+        <button class="copy-btn" onclick="copyP(this)">העתק פרומפט</button>
+      </div>
+
+      <div class="pblock">
+        <div class="plabel"><span>שיפור מודעה קיימת</span><span class="pplatform">כל פלטפורמה</span></div>
+        <div class="ptext">הנה מודעה שכתבתי:
+
+<span class="v">[הדביקו את המודעה]</span>
+
+אנא:
+1. זהה איפה יש מילים מיותרות שאפשר לקצר
+2. הצע כיצד לחזק את ה-CTA
+3. כתוב גרסה משופרת — יותר מניעה לפעולה, פחות מילים
+4. הסבר בשורה אחת מה שינית ולמה</div>
+        <button class="copy-btn" onclick="copyP(this)">העתק פרומפט</button>
+      </div>
+
+      <div class="pblock">
+        <div class="plabel"><span>טיפול בהתנגדויות — לפני כתיבת מודעה</span><span class="pplatform">Meta · Landing Page</span></div>
+        <div class="ptext">חשוב כמו לקוח סקפטי של <span class="v">[שם העסק]</span> בתחום <span class="v">[תחום]</span>.
+
+מה 3 הסיבות המרכזיות שבגללן לא תשאיר פרטים בעמוד הנחיתה?
+
+לכל התנגדות:
+א. ניסוח ההתנגדות כפי שהלקוח חושב אותה
+ב. פתרון שיווקי קצר שמנטרל אותה — משפט אחד שאפשר להשתמש בו במודעה או בדף</div>
+        <button class="copy-btn" onclick="copyP(this)">העתק פרומפט</button>
+      </div>
+
+      <div class="pblock">
+        <div class="plabel"><span>פוסטים מהתנגדויות של אנשי מכירות</span><span class="pplatform">Meta · Google</span></div>
+        <div class="ptext">אנשי המכירות של <span class="v">[שם הלקוח]</span> שומעים שוב ושוב את ההתנגדויות הבאות:
+
+<span class="v">[הדביקו רשימה: "יקר לי", "צריך לחשוב", "כבר יש לי ספק" וכו']</span>
+
+לכל התנגדות — כתוב מודעה קצרה (3-4 שורות) שמטפלת בה בצורה עדינה ומשכנעת, מבלי לתקוף את הלקוח. המטרה: לגרום לאדם עם ההתנגדות הזו להשאיר פרטים.</div>
+        <button class="copy-btn" onclick="copyP(this)">העתק פרומפט</button>
+      </div>
+
+      <div class="pblock">
+        <div class="plabel"><span>מחקר מילות מפתח + ארכיטקטורה</span><span class="pplatform">Google Ads</span></div>
+        <div class="ptext">עזור לי לבנות ארכיטקטורת קמפיין גוגל.
+
+תחום: <span class="v">[תחום]</span> | שירות: <span class="v">[שירות]</span>
+גיאוגרפיה: <span class="v">[ישראל / עיר / אזור]</span> | תקציב חודשי: <span class="v">[סכום]</span>
+
+אני צריך:
+1. הצעה ל-3-5 קבוצות מודעות עם נושא לכל אחת
+2. 8-10 מילות מפתח לכל קבוצה (Broad / Phrase / Exact)
+3. 10 מילות שלילה מומלצות לתחום
+4. כוונת חיפוש לכל קבוצה (informational / transactional)</div>
+        <button class="copy-btn" onclick="copyP(this)">העתק פרומפט</button>
+      </div>
+    </div>
+
+    <div class="ppanel" id="p-re">
+      <div class="alert info"><span class="ai">🏗️</span><div>פרומפטים מותאמים לקמפיינים בתחום הנדל"ן — פרויקטים, קבלנים, תיווך.</div></div>
+
+      <div class="pblock">
+        <div class="plabel"><span>הזנת פרויקט חדש — פרומפט הפתיחה הנכון</span><span class="pplatform">נדל"ן · Meta · Google</span></div>
+        <div class="ptext">אני הולך להזין לך מידע על פרויקט נדל"ן חדש שאני מנהל בשבילו קמפיינים בפייסבוק ובגוגל.
+
+אל תכתוב עדיין כלום.
+
+רק תאשר שהבנת את הנתונים וערוך לי סיכום קצר של נקודות החוזקה של הפרויקט לפי מה ששלחתי.
+
+הנה המידע:
+<span class="v">[כאן מדביקים: חומרי שיווק, מפרט הפרויקט, מודעות מוצלחות מהעבר, מחירים, מיקום, קהל יעד]</span></div>
+        <button class="copy-btn" onclick="copyP(this)">העתק פרומפט</button>
+      </div>
+
+      <div class="pblock">
+        <div class="plabel"><span>חבילת מודעות לפרויקט נדל"ן</span><span class="pplatform">נדל"ן · Meta</span></div>
+        <div class="ptext">בהתבסס על המידע שנתתי לך על הפרויקט, כתוב חבילת מודעות Meta מלאה:
+
+3 מודעות לקהל רחב (awareness) — מדגישות את הפרויקט ומיקומו
+3 מודעות לקהל חם (retargeting) — מדגישות urgency ויתרון ספציפי
+2 מודעות לטיפול בהתנגדות המחיר
+
+לכל מודעה: טקסט ראשי + כותרת + CTA. שמור על אותו טון לאורך כל החבילה.</div>
+        <button class="copy-btn" onclick="copyP(this)">העתק פרומפט</button>
+      </div>
+
+      <div class="pblock">
+        <div class="plabel"><span>התנגדויות ספציפיות לנדל"ן</span><span class="pplatform">נדל"ן · Landing Page</span></div>
+        <div class="ptext">חשוב כמו קונה דירה סקפטי שנתקל במודעה של <span class="v">[שם הפרויקט]</span>.
+
+מה 4 ההתנגדויות הנפוצות שימנעו ממנו להשאיר פרטים?
+
+לכל התנגדות:
+א. כתוב אותה כמשפט פנימי של הקונה
+ב. כתוב שורת מודעה אחת שמנטרלת אותה
+ג. כתוב אלמנט שכדאי להוסיף לדף הנחיתה כדי לטפל בה</div>
+        <button class="copy-btn" onclick="copyP(this)">העתק פרומפט</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section class="section fade-in" id="rules">
+    <div class="sec-hdr"><span class="sec-num">04</span><h2 class="sec-title">כללי עבודה — 9 עקרונות</h2></div>
+    <div class="rules">
+      <div class="rule"><div class="rnum">01</div><div><h4>קונטקסט קודם לכל</h4><p>לפני כל בקשה — תנו רקע. מי הלקוח, מה המטרה, מי הקהל. שיחה בלי קונטקסט = תשובה גנרית.</p></div></div>
+      <div class="rule"><div class="rnum">02</div><div><h4>לעולם לא תשובה ראשונה</h4><p>התשובה הראשונה היא 60% מהדרך. תמיד בקשו "שפר", "תן גרסה ישירה יותר", "תוסיף urgency".</p></div></div>
+      <div class="rule"><div class="rnum">03</div><div><h4>מודעות Reference קבועות</h4><p>שמרו 3-5 מודעות שהביאו עלות-לליד נמוכה. לפני כל כתיבה — בקשו מה-AI ללמוד את הסגנון שלהן.</p></div></div>
+      <div class="rule"><div class="rnum">04</div><div><h4>לפרט את ה"למה לא"</h4><p>כשתשובה לא טובה — אמרו בדיוק למה. AI לומד מזה ולא יחזור על הטעות באותה שיחה.</p></div></div>
+      <div class="rule"><div class="rnum">05</div><div><h4>לא לסמוך עיוור</h4><p>AI לא תמיד צודק. בדקו עובדות ומספרים. השיפוט המקצועי שלכם הוא מה שה-AI לא יכול להחליף.</p></div></div>
+      <div class="rule"><div class="rnum">06</div><div><h4>לבקש כמות</h4><p>אל תבקשו "כתוב מודעה". בקשו "כתוב 8 גרסאות". יש יותר לבחור ממה, ויש מה להשוות.</p></div></div>
+      <div class="rule"><div class="rnum">07</div><div><h4>להגיד את הפורמט</h4><p>"כתוב בטבלה", "כ-bullet points", "כטקסט מוכן להעתקה". פורמט ברור = חוסך עריכה.</p></div></div>
+      <div class="rule"><div class="rnum">08</div><div><h4>לשמור פרומפטים שעבדו</h4><p>תיקיה משותפת לצוות של "פרומפטים מנצחים". נכס שצומח עם הזמן ומשתפר.</p></div></div>
+      <div class="rule"><div class="rnum">09</div><div><h4>לדעת מה AI לא יכול</h4><p>ביצועים בזמן אמת, מה עובד אצל המתחרה, החלטות אסטרטגיות — אלו שלכם. AI הוא כלי, לא מנהל.</p></div></div>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section class="section fade-in" id="checklist">
+    <div class="sec-hdr"><span class="sec-num">05</span><h2 class="sec-title">צ׳קליסט — שבוע ראשון אחרי ההדרכה</h2></div>
+    <p style="color:var(--dim);margin-bottom:1.1rem;font-size:0.9rem;">כל אחד מהצוות מוציא לפועל תוך 5 ימי עבודה.</p>
+    <div class="checklist">
+      <label class="ci" onclick="toggleCi(this)"><input type="checkbox"><span>פתיחת שיחה ייעודית ב-Claude ל-2 לקוחות קיימים</span></label>
+      <label class="ci" onclick="toggleCi(this)"><input type="checkbox"><span>הדבקת בריף + קהל יעד + טון + 3-5 מודעות מנצחות בכל שיחה</span></label>
+      <label class="ci" onclick="toggleCi(this)"><input type="checkbox"><span>כתיבת סט מודעות מלא ללקוח אחד עם AI — ושימוש בו בפועל</span></label>
+      <label class="ci" onclick="toggleCi(this)"><input type="checkbox"><span>ניסוי פרומפט התנגדויות על לקוח אחד</span></label>
+      <label class="ci" onclick="toggleCi(this)"><input type="checkbox"><span>ניסוי פרומפט שיפור מודעה קיימת — על מודעה שכתבת בעצמך</span></label>
+      <label class="ci" onclick="toggleCi(this)"><input type="checkbox"><span>ניסוי פרומפט ניתוח נתונים — הדבקת נתוני קמפיין אמיתיים</span></label>
+      <label class="ci" onclick="toggleCi(this)"><input type="checkbox"><span>שמירת 2-3 פרומפטים שעבדו טוב בקובץ משותף לצוות</span></label>
+      <label class="ci" onclick="toggleCi(this)"><input type="checkbox"><span>שיתוף בשגרה השבועית — מה עבד, מה לא, מה למדתי</span></label>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <strong>SEPROS</strong> · הדרכת AI לניהול קמפיינים ממומנים · 2026<br>
+  <span style="font-size:0.72rem;margin-top:0.25rem;display:block;">עדכנו את התוכנית כשהכלים משתנים — AI מתפתח מהר</span>
+</footer>
+
+<script>
+function toggleMod(el){el.classList.toggle('open');}
+function navTo(btn,id){
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+function toggleCi(el){
+  const cb=el.querySelector('input');
+  setTimeout(()=>el.classList.toggle('done',cb.checked),10);
+}
+function switchTab(btn,pid){
+  document.querySelectorAll('.ptab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.ppanel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(pid).classList.add('active');
+}
+function copyP(btn){
+  const text=btn.previousElementSibling.innerText;
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent='✓ הועתק';
+    setTimeout(()=>btn.textContent='העתק פרומפט',2000);
+  });
+}
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.08});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+window.addEventListener('scroll',()=>{
+  const ids=['why','agenda','prompts','rules','checklist'];
+  const btns=document.querySelectorAll('.nav-btn');
+  let cur='';
+  ids.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<110)cur=id;});
+  btns.forEach((b,i)=>b.classList.toggle('active',ids[i]===cur));
+});
+</script>
+</body>
+</html>
